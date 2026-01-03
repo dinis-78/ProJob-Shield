@@ -1,0 +1,95 @@
+-- ============================================
+-- SUBSCRIPTION PLAN UPDATES MIGRATION
+-- Starter ($29/mo) and Enterprise ($199/mo)
+-- ============================================
+-- 
+-- This migration implements the new pricing structure:
+-- - Starter Plan: $29/month
+--   - 3 new projects per month
+--   - 5 internal users per project
+--   - Basic features
+-- 
+-- - Enterprise Plan: $199/month
+--   - Unlimited projects
+--   - Unlimited internal users + external contractors
+--   - Full features including multi-country collaboration
+--
+-- Run this migration after creating the jobs table
+-- ============================================
+
+-- 1. Add plan_type to subscriptions table (already applied via Supabase)
+-- ALTER TABLE public.subscriptions 
+-- ADD COLUMN IF NOT EXISTS plan_type TEXT CHECK (plan_type IN ('starter', 'enterprise'));
+
+-- 2. Add monthly tracking columns (already applied via Supabase)
+-- ALTER TABLE public.subscriptions
+-- ADD COLUMN IF NOT EXISTS monthly_projects_created INTEGER DEFAULT 0;
+-- ALTER TABLE public.subscriptions
+-- ADD COLUMN IF NOT EXISTS monthly_projects_reset_at TIMESTAMPTZ DEFAULT NOW();
+-- ALTER TABLE public.subscriptions
+-- ADD COLUMN IF NOT EXISTS max_team_members_per_project INTEGER DEFAULT 5;
+
+-- 3. Add created_month to jobs table for tracking (run when jobs table exists)
+-- ALTER TABLE public.jobs
+-- ADD COLUMN IF NOT EXISTS created_month DATE DEFAULT date_trunc('month', NOW())::DATE;
+
+-- 4. Create indexes for efficient monthly project queries (run when jobs table exists)
+-- CREATE INDEX IF NOT EXISTS idx_jobs_created_month ON public.jobs(created_month);
+-- CREATE INDEX IF NOT EXISTS idx_jobs_user_created_month ON public.jobs(user_id, created_month);
+
+-- ============================================
+-- SUBSCRIPTION LIMITS REFERENCE
+-- ============================================
+-- 
+-- Starter Plan ($29/month):
+--   - max_monthly_projects: 3
+--   - max_team_members_per_project: 5
+--   - storage: 25GB
+--   - features: GPS verification, weather logging, branded reports
+--
+-- Enterprise Plan ($199/month):
+--   - max_monthly_projects: unlimited (-1)
+--   - max_team_members_per_project: unlimited (-1)
+--   - storage: 100GB
+--   - features: All Starter + client approval workflows, dispute resolution,
+--               advanced analytics, API access, subcontractor management
+--
+-- ============================================
+
+-- 5. Function to check monthly project limit (for reference - implement in edge function)
+-- 
+-- Logic:
+-- 1. Get user's subscription tier from users or subscriptions table
+-- 2. If enterprise: return allowed=true, is_unlimited=true
+-- 3. If starter: 
+--    a. Count projects created this month
+--    b. If count < 3: return allowed=true, remaining=3-count
+--    c. If count >= 3: return allowed=false, upgrade_required=true
+-- 4. If free/trial:
+--    a. Count total projects (not monthly)
+--    b. If count < 3: return allowed=true
+--    c. If count >= 3: return allowed=false, upgrade_required=true
+
+-- 6. Function to check team member limit (for reference - implement in edge function)
+--
+-- Logic:
+-- 1. Get user's subscription tier
+-- 2. If enterprise: return allowed=true, is_unlimited=true
+-- 3. If starter:
+--    a. Count active team members on the project
+--    b. If count < 5: return allowed=true, remaining=5-count
+--    c. If count >= 5: return allowed=false, upgrade_required=true
+
+-- ============================================
+-- STRIPE PRICE IDS (to be configured)
+-- ============================================
+-- 
+-- Starter Plan:
+--   - Monthly: price_starter_monthly ($29/month)
+--   - Yearly: price_starter_yearly ($290/year - 2 months free)
+--
+-- Enterprise Plan:
+--   - Monthly: price_enterprise_monthly ($199/month)
+--   - Yearly: price_enterprise_yearly ($1990/year - 2 months free)
+--
+-- ============================================

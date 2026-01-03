@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ProJob Shield - Professional Job Documentation Platform</title>
+    <meta name="description" content="ProJob Shield is a professional documentation platform for contractors, homeowners, and project managers. Document jobs, capture timestamped proof, and protect your work." />
+    <meta name="keywords" content="contractor, job management, proof documentation, project management, timestamped photos, dispute protection" />
+    <meta name="author" content="ProJob Shield" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://d64gsuwffb70l.cloudfront.net/693d9b4fcf4f04f16d054cca_1765656131679_c057b18a.png" />
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ProJob Shield" />
+    <link rel="apple-touch-icon" href="https://d64gsuwffb70l.cloudfront.net/693d9b4fcf4f04f16d054cca_1765656131679_c057b18a.png" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="ProJob Shield - Professional Job Documentation Platform" />
+    <meta property="og:description" content="Document jobs, capture timestamped proof, and protect your work with ProJob Shield." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://projobshield.com" />
+    <meta property="og:image" content="https://d64gsuwffb70l.cloudfront.net/693d9b4fcf4f04f16d054cca_1765656131679_c057b18a.png" />
+    <meta property="og:site_name" content="ProJob Shield" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ProJob Shield - Professional Job Documentation Platform" />
+    <meta name="twitter:description" content="Document jobs, capture timestamped proof, and protect your work." />
+    <meta name="twitter:image" content="https://d64gsuwffb70l.cloudfront.net/693d9b4fcf4f04f16d054cca_1765656131679_c057b18a.png" />
+    
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Content Security Policy - adjust domains as needed for production -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: blob: https: http:;
+      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.stripe.com https://*.gateway.fastrouter.io;
+      frame-src 'self' https://js.stripe.com https://hooks.stripe.com;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      upgrade-insecure-requests;
+    " />
+    
+    <!-- Permissions Policy -->
+    <meta http-equiv="Permissions-Policy" content="
+      camera=(self),
+      microphone=(self),
+      geolocation=(self),
+      payment=(self https://js.stripe.com),
+      fullscreen=(self),
+      accelerometer=(),
+      gyroscope=(),
+      magnetometer=(),
+      usb=()
+    " />
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://d64gsuwffb70l.cloudfront.net" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- DNS Prefetch for API endpoints -->
+    <link rel="dns-prefetch" href="https://dkypbcvkdagkitrtlmnw.supabase.co" />
+  </head>
+
+  <body>
+    <noscript>
+      <div style="padding: 20px; text-align: center; font-family: system-ui, sans-serif;">
+        <h1>JavaScript Required</h1>
+        <p>ProJob Shield requires JavaScript to run. Please enable JavaScript in your browser settings.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
